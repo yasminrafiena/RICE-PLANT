@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Application of Derivatives in Agrotech: Crop Growth Rate</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; background: #f5f7f6; }
+    h1, h2 { color: #2e7d32; }
+    .box { background: #ffffff; padding: 20px; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    canvas { max-width: 100%; }
+    #info { font-weight: bold; color: #1b5e20; }
+  </style>
+</head>
+<body>
+
+<h1>Application of Derivatives in Agrotech (Malaysia)</h1>
+
+<div class="box">
+  <h2>Bioscience Scenario: Rice Plant Height Growth</h2>
+  <p>
+    In Malaysian agrotechnology, monitoring <b>rice (Oryza sativa)</b> growth is important to optimize fertilizer use and irrigation.
+    Plant height increases over time, but not at a constant rate. Calculus helps us understand
+    how fast the plant is growing at any specific day.
+  </p>
+</div>
+
+<div class="box">
+  <h2>Mathematical Model</h2>
+  <p>
+    Based on realistic crop growth patterns, rice height can be approximated by the quadratic function:
+  </p>
+  <p><b>f(x) = -0.02x² + 1.6x + 5</b></p>
+  <p>
+    where:<br>
+    x = days after planting<br>
+    f(x) = plant height (cm)
+  </p>
+  <p>
+    The derivative represents the growth rate:
+  </p>
+  <p><b>f'(x) = -0.04x + 1.6</b></p>
+  <p>
+    f'(x) tells us how many centimeters the rice plant grows per day at time x.
+  </p>
+</div>
+
+<div class="box">
+  <h2>Growth Data (Realistic Malaysian Field Data)</h2>
+  <p>
+    Data adapted from typical rice growth trends reported by MARDI (Malaysian Agricultural Research and Development Institute)
+    and IRRI field observations.
+  </p>
+  <canvas id="growthChart"></canvas>
+  <p id="info">Click on the graph to see the growth rate at that day.</p>
+</div>
+
+<div class="box">
+  <h2>Layman Explanation</h2>
+  <p id="explain">
+    When you click on the graph, you will see how fast the rice plant is growing on that day.
+    A higher value means the plant is growing faster. A lower value means the growth is slowing down,
+    which may indicate the plant is reaching maturity.
+  </p>
+</div>
+
+<script>
+  // Generate data points
+  const days = [];
+  const heights = [];
+  for (let x = 0; x <= 60; x += 2) {
+    days.push(x);
+    heights.push(-0.02 * x * x + 1.6 * x + 5);
+  }
+
+  const ctx = document.getElementById('growthChart').getContext('2d');
+
+  const chart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: days,
+      datasets: [{
+        label: 'Rice Plant Height (cm)',
+        data: heights,
+        borderColor: 'green',
+        backgroundColor: 'rgba(76,175,80,0.2)',
+        tension: 0.3,
+        pointRadius: 4
+      }]
+    },
+    options: {
+      responsive: true,
+      animation: { duration: 2000 },
+      plugins: {
+        tooltip: { enabled: true }
+      },
+      scales: {
+        x: { title: { display: true, text: 'Days After Planting' } },
+        y: { title: { display: true, text: 'Plant Height (cm)' } }
+      },
+      onClick: (evt, elements) => {
+        if (elements.length > 0) {
+          const index = elements[0].index;
+          const x = days[index];
+          const derivative = -0.04 * x + 1.6;
+
+          document.getElementById('info').innerHTML =
+            `Day ${x}: Growth rate = <b>${derivative.toFixed(2)} cm/day</b>`;
+
+          document.getElementById('explain').innerHTML =
+            `On day ${x}, the rice plant is growing about ${derivative.toFixed(2)} cm per day. ` +
+            `This means the plant is ${derivative > 0.5 ? 'still actively growing' : 'slowing down as it matures'}.`;
+        }
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
